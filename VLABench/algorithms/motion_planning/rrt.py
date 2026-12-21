@@ -1,9 +1,5 @@
 import numpy as np
 import open3d as o3d
-from rrt_algorithms.rrt.rrt import RRT
-from rrt_algorithms.rrt.rrt_star import RRTStar
-from rrt_algorithms.search_space.search_space import SearchSpace
-from rrt_algorithms.utilities.plotting import Plot
 from VLABench.algorithms.path_smoothing import bezier_smoothing, polynomial_smoothing
 from VLABench.algorithms.utils import remove_pcd_near_point
 
@@ -43,6 +39,9 @@ def rrt_motion_planning(start_pos,
         obstacle_pcd = np.concatenate([obstacle_pcd - margin * np.ones((obstacle_pcd.shape[0], 3)),
                                        obstacle_pcd + margin * np.ones((obstacle_pcd.shape[0], 3))], 
                                       axis=1)
+    from rrt_algorithms.rrt.rrt import RRT
+    from rrt_algorithms.search_space.search_space import SearchSpace
+
     search_space = SearchSpace(search_dimensions, obstacle_pcd)
     rrt = RRT(search_space, q, start_pos, end_pos, max_samples, r, prc)
     path = rrt.rrt_search()
@@ -89,6 +88,9 @@ def rrt_star(start_pos,
     if obstacle_pcd is not None and obstacle_pcd.shape[1] != 6:
         obstacle_pcd = np.concatenate([obstacle_pcd, obstacle_pcd + 
                                        0.01 * np.ones((obstacle_pcd.shape[0], 3))], axis=1)
+    from rrt_algorithms.rrt.rrt_star import RRTStar
+    from rrt_algorithms.search_space.search_space import SearchSpace
+
     search_space = SearchSpace(search_dimensions, obstacle_pcd)
     rrt = RRTStar(search_space, q, start_pos, end_pos, max_samples, r, prc, rewire_count)
     path = rrt.rrt_star()
@@ -102,6 +104,8 @@ def visulize_search_path(search_space, rrt, path, obstacles, start_pos, end_pos)
         search_space: SearchSpace, search space
         rrt: RRT, rrt object
     """
+    from rrt_algorithms.utilities.plotting import Plot
+
     plot = Plot("rrt_3d_with_random_obstacles")
     plot.plot_tree(search_space, rrt.trees)
     if path is not None:
