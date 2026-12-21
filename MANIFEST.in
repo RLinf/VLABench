@@ -1,0 +1,12 @@
+# Data shipped inside the wheel/sdist: configs and bundled base/robot assets.
+# Large downloaded assets (VLABench/assets/obj and VLABench/assets/scenes) are
+# kept external and referenced via VLABENCH_ASSET_ROOT.
+recursive-include VLABench/configs *
+recursive-include VLABench/assets/base *
+recursive-include VLABench/assets/robots *
+
+prune VLABench/assets/obj
+prune VLABench/assets/scenes
+
+global-exclude *.py[cod]
+global-exclude __pycache__

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpent-vlabench"
+version = "0.1.0"
+description = "VLABench manipulation benchmark packaged for RPent"
+authors = [
+    { name = "Shiduo Zhang" },
+]
+maintainers = [
+    { name = "RLinf Team" },
+]
+license = { file = "LICENSE.txt" }
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Runtime dependencies required to load VLABench environments and tasks.
+# Motion-planning scripts (rrt_algorithms) and training stacks stay optional.
+dependencies = [
+    "mujoco==3.2.2",
+    "dm_control==1.0.22",
+    "numpy==1.25.0",
+    "scipy==1.14.0",
+    "open3d==0.18.0",
+    "opencv-python",
+    "colorlog",
+    "openai",
+    "PyYAML",
+]
+
+[project.urls]
+Homepage = "https://github.com/RLinf/VLABench"
+
+# Ship all Python subpackages plus configs and bundled robot/base XML assets.
+# Downloaded object and scene assets (assets/obj, assets/scenes) stay external
+# and are located through VLABENCH_ASSET_ROOT.
+[tool.setuptools.packages.find]
+include = ["VLABench*"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"VLABench" = [
+    "assets/base/**/*",
+    "assets/robots/**/*",
+]
+"VLABench.configs" = [
+    "**/*",
+]
