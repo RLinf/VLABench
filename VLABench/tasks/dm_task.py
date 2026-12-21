@@ -54,11 +54,8 @@ class LM4ManipBaseTask(composer.Task):
         self.task_name = task_name
         self.config_manager = register.load_config_manager(task_name)(task_name)
         self.asset_path = get_asset_root()
-        self.use_llm = use_llm
-        arena_xml = os.path.join(os.getenv("VLABENCH_ROOT"), "assets", xml_file)
-        if not os.path.exists(arena_xml):
-            arena_xml = os.path.join(self.asset_path, xml_file)
-        self._arena = composer.Arena(xml_path=arena_xml)
+        self.use_llm = use_llm       
+        self._arena = composer.Arena(xml_path=os.path.join(os.getenv("VLABENCH_ROOT"), "assets", xml_file))
         self._robot = robot
         self.attach_entity(robot)
         self._task_observables = {}

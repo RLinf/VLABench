@@ -18,20 +18,14 @@ def get_object_list(xml_dir, all=True, seen=True):
     subdirs = os.listdir(xml_dir)
     for subdir in subdirs:
         if subdir.endswith(".xml"):
-            xml_paths.append(os.path.join(xml_dir, subdir))
+            xml_paths.append(os.path.relpath(os.path.join(xml_dir, subdir), xml_root).replace(os.sep, "/"))
         elif os.path.isdir(os.path.join(xml_dir, subdir)):
             xml_paths.extend(get_object_list(os.path.join(xml_dir, subdir)))
     if all: xml_paths = xml_paths
     else:
         if seen: xml_paths = xml_paths[:len(xml_paths)//2]
         else: xml_paths = xml_paths[len(xml_paths)//2:]
-    # Paths returned by the recursive calls above are already relative.
-    split_xml_paths = [
-        os.path.relpath(xml_path, xml_root).replace(os.sep, "/")
-        if os.path.isabs(xml_path) else xml_path
-        for xml_path in xml_paths
-    ]
-    return sorted(split_xml_paths)
+    return sorted(xml_paths)
 
 # name2config = {
 #     "select_mahjong_series": ["select_mahjong", "select_mahjong_spatial", "select_unique_type_mahjong", "select_mahjong_semantic"],
