@@ -4,13 +4,14 @@ import random
 import json
 from dm_control import composer
 from dm_control import mjcf
+from VLABench import get_asset_root
 from VLABench.utils.utils import euler_to_quaternion, quaternion_multiply, rotate_point_by_quaternion
 
 FLOOR_TEXTURE = [f"floor{i}" for i in range(13)]
 
 class Scene(composer.Entity):
     def __init__(self, use_default_scene=True, *args, **kwargs):
-        self.scene_asset_root = os.path.join(os.getenv("VLABENCH_ROOT"), "assets/scenes")
+        self.scene_asset_root = os.path.join(get_asset_root(), "scenes")
         self.use_default_scene = use_default_scene
         super().__init__(*args, **kwargs)
         

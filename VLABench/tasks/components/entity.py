@@ -3,6 +3,7 @@ import yaml
 import json
 import random
 import numpy as np
+from VLABench import get_asset_root
 from VLABench.utils.utils import euler_to_quaternion, quaternion_multiply 
 from VLABench.utils.register import register
 from dm_control import composer
@@ -10,9 +11,9 @@ from dm_control import mjcf
 
 class Entity(composer.Entity):
     def __init__(self, *args, **kwargs):
-        self.asset_root = os.path.join(os.getenv("VLABENCH_ROOT"), "assets")
-        self.texture_root = os.path.join(os.getenv("VLABENCH_ROOT"), "assets/obj/assets/textures")
-        self.entity_asset_root = os.path.join(os.getenv("VLABENCH_ROOT"), "assets/obj/meshes")
+        self.asset_root = get_asset_root()
+        self.texture_root = os.path.join(self.asset_root, "obj/assets/textures")
+        self.entity_asset_root = os.path.join(self.asset_root, "obj/meshes")
         super().__init__(*args, **kwargs)
         
     def _build(self, *args, **kwargs):

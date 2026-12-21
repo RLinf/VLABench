@@ -1,7 +1,8 @@
+from VLABench import get_asset_root
 import VLABench.tasks.components as components
 import os
 
-xml_root = os.path.join(os.getenv("VLABENCH_ROOT"), "assets")
+xml_root = get_asset_root()
 
 def get_object_list(xml_dir, all=True, seen=True):
     """
@@ -24,7 +25,10 @@ def get_object_list(xml_dir, all=True, seen=True):
     else:
         if seen: xml_paths = xml_paths[:len(xml_paths)//2]
         else: xml_paths = xml_paths[len(xml_paths)//2:]
-    split_xml_paths = [xml_path.split("assets/")[-1] for xml_path in xml_paths]
+    split_xml_paths = [
+        os.path.relpath(xml_path, xml_root).replace(os.sep, "/")
+        for xml_path in xml_paths
+    ]
     return sorted(split_xml_paths)
 
 # name2config = {

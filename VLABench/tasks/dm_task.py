@@ -9,6 +9,7 @@ import re
 import copy
 from functools import partial
 from dm_control import composer
+from VLABench import get_asset_root
 from VLABench.utils.register import register
 from VLABench.tasks.condition import ConditionSet, OrCondition
 from VLABench.utils.utils import grid_sample, distance
@@ -52,9 +53,12 @@ class LM4ManipBaseTask(composer.Task):
         """
         self.task_name = task_name
         self.config_manager = register.load_config_manager(task_name)(task_name)
-        self.asset_path = os.path.join(os.getenv("VLABENCH_ROOT"), "assets") 
-        self.use_llm = use_llm       
-        self._arena = composer.Arena(xml_path=os.path.join(self.asset_path, xml_file))
+        self.asset_path = get_asset_root()
+        self.use_llm = use_llm
+        arena_xml = os.path.join(os.getenv("VLABENCH_ROOT"), "assets", xml_file)
+        if not os.path.exists(arena_xml):
+            arena_xml = os.path.join(self.asset_path, xml_file)
+        self._arena = composer.Arena(xml_path=arena_xml)
         self._robot = robot
         self.attach_entity(robot)
         self._task_observables = {}
