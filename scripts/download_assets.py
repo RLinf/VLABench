@@ -11,7 +11,8 @@ asset_id = asset_url.split("/d/")[1].split("/")[0]
 scene_id = scene_url.split("/d/")[1].split("/")[0]
 
 def download_assets():
-    target_path = os.path.join(os.getenv("VLABENCH_ROOT"), "assets")
+    target_path = VLABench.get_asset_root()
+    os.makedirs(target_path, exist_ok=True)
     zip_path = os.path.join(target_path, "obj.zip")
     gdown.download(f"https://drive.google.com/uc?id={asset_id}", zip_path, quiet=False)
     with zipfile.ZipFile(zip_path, 'r') as zip_ref:
@@ -20,7 +21,8 @@ def download_assets():
     print(f"Asset data has been downloaded, extracted to {target_path}, and the zip file has been deleted.")
     
 def download_scene():
-    target_path = os.path.join(os.getenv("VLABENCH_ROOT"), "assets")
+    target_path = VLABench.get_asset_root()
+    os.makedirs(target_path, exist_ok=True)
     zip_path = os.path.join(target_path, "scene.zip")
     gdown.download(f"https://drive.google.com/uc?id={scene_id}", zip_path, quiet=False)
     with zipfile.ZipFile(zip_path, 'r') as zip_ref:

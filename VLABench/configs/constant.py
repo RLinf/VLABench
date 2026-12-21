@@ -25,8 +25,10 @@ def get_object_list(xml_dir, all=True, seen=True):
     else:
         if seen: xml_paths = xml_paths[:len(xml_paths)//2]
         else: xml_paths = xml_paths[len(xml_paths)//2:]
+    # Paths returned by the recursive calls above are already relative.
     split_xml_paths = [
         os.path.relpath(xml_path, xml_root).replace(os.sep, "/")
+        if os.path.isabs(xml_path) else xml_path
         for xml_path in xml_paths
     ]
     return sorted(split_xml_paths)
